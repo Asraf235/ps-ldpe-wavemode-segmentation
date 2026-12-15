@@ -1,0 +1,13 @@
+# Only the two analysis notebooks, their results and the READMEs are versioned; everything else stays local.
+/*
+!/.gitignore
+!/README.md
+!/data/
+/data/*
+!/data/README.md
+!/analysis/
+/analysis/*
+!/analysis/PS_LDPE_WaveMode_segmentation.ipynb
+!/analysis/Segmentation_method_comparison.ipynb
+!/analysis/segmentation_results/
+analysis/segmentation_results/**/*.npy
