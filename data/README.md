@@ -4,7 +4,7 @@ The raw scans are not in this repository (about 690 MB each). Download them from
 ("Data segmentation in force spectroscopy", Nanosurf) on the Microscopy Hackathon 3 Miro board, and put the `.nhf` files in this folder.
 
 - **Dataset (Google Drive):** https://drive.google.com/drive/folders/1unetbnQ4xjkuG20zNpOVhn8xD7q-akBs?usp=drive_link
-- **Challenge board (Miro):** https://miro.com/app/board/uXjVH5mMH78=/?share_link_id=878404743989
+- 
 
 Files used in the analysis (Nanosurf WaveMode NMA, PS–LDPE blend, 512 × 512 px, 612 samples per force curve):
 
