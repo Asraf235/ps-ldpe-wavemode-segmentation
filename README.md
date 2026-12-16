@@ -14,11 +14,16 @@ Segmenting Nanosurf **WaveMode nanomechanical (WM-NMA)** maps of a **PS–LDPE p
 | `analysis/PS_LDPE_WaveMode_segmentation.ipynb` | main analysis notebook: force curves, features, phase segmentation, number of materials |
 | `analysis/Segmentation_method_comparison.ipynb` | 11 phase methods, artifact fixes, consensus map, 4 fibre methods, three complete pipelines side by side |
 | `analysis/segmentation_results/` | result figures and tables: one segmentation figure and class table per scan, `summary.csv`, method-comparison and fibre figures |
+| `agent.md` | instructions for a local-model agent (text model + vision model) that interprets a new scan |
+| `analysis/analyze_scan.py` | the agent's tool: analyses one `.nhf` scan of any size and writes `summary.json` and figures (`python analysis/analyze_scan.py <scan.nhf>`) |
+| `analysis/nhf_reader.py` | reads `.nhf` (HDF5) files with pyfive, needed by `analyze_scan.py` |
 | `data/README.md` | where to download the raw data |
 
-The notebooks are saved with all their outputs, so they can be read here directly. The supporting code they import is not part of this repository.
+The notebooks are saved with all their outputs, so they can be read here directly. The supporting code the notebooks import is not part of this repository.
 
 ## Data
 The raw `.nhf` files are not in the repository (~690 MB each). Download them from the challenge dataset
 ([Google Drive](https://drive.google.com/drive/folders/1unetbnQ4xjkuG20zNpOVhn8xD7q-akBs?usp=drive_link));
 [`data/README.md`](data/README.md) lists the files.
+
+Python for `analyze_scan.py`: numpy, scipy, scikit-learn, matplotlib, pyfive.
