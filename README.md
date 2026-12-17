@@ -8,7 +8,7 @@ Segmenting Nanosurf **WaveMode nanomechanical (WM-NMA)** maps of a **PS–LDPE p
 The polymer electrolyte and zwitterion of the additional sample were synthesised by Michelle Lehmann; the film was prepared by Winnie Shi (CNMS, ORNL).
 We thank Sumner Harris for access to the local model.
 
-## Sample: PS–LDPE polymer blend
+## Sample: PS-LDPE polymer blend
 A blend of two immiscible polymers, so it phase-separates into domains of one polymer inside a matrix of the other.
 
 | | polystyrene (PS) | low-density polyethylene (LDPE) |
