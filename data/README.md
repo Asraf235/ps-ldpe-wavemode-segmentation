@@ -24,3 +24,8 @@ The code reads only files whose name contains `PS-LDPE`, so other scans in this 
 `2026-12-16_22-55-11_Mode_Probe_Sample.nhf` ([Dropbox](https://www.dropbox.com/scl/fi/y5rot6dfoxrgd1u2g8p30/2026-12-16_22-55-11_Mode_Probe_Sample.nhf?rlkey=6jsbrgm3lrh591qmmci8d90m4&st=lwdazki1&dl=0)), a further WaveMode scan of a different polymer material coated on a silicon (Si) substrate, for testing the analysis on new data.
 It is not used in the notebooks (its name does not contain `PS-LDPE`); analyse it with
 `python analysis/analyze_scan.py data/2026-12-16_22-55-11_Mode_Probe_Sample.nhf` (see `agent.md`).
+sample details: The sample is a film consisting of the polymer electrolyte P(MTFSI)Na, poly(sodium (trifluoromethane)sulfonimide methacrylate), blended with a plastic crystal zwitterion EOImTFSI, (2-(1-(2-(2-methoxyethoxy)ethyl)-1H-imidazol-3-ium-3yl)ethyl)sulfonyl)((trifluoromethyl)sulfonyl)amide, at a 1:4 polymer monomer to zwitterion molar ratio. The polymer electrolyte and zwitterion powders are first weighed out and dissolved methanol at 0.167M. The solution is then drop cast onto a silicon wafer over a hot plate at 68oC to vaporize most of the methanol. Once cast, the film is then dried under vacuum at 120C overnight before cooling and measurement.
+
+The polymer electrolyte and plastic crystal zwitterion was synthesized by Michelle Lehmann, and the film was prepared by Winnie Shi (Post Doctoral Researcher at CNMS, ORNL)
+<img width="850" height="920" alt="image" src="https://github.com/user-attachments/assets/af4071ea-49e7-49a2-a047-b7d57a7b4128" />
+
