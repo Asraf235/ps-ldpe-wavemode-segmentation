@@ -1,4 +1,4 @@
-# Microscopy Hackathon 2026 – Project 1.13: data segmentation in force spectroscopy
+# Microscopy Hackathon 2026-Project 1.13: data segmentation in force spectroscopy
 
 Segmenting Nanosurf **WaveMode nanomechanical (WM-NMA)** maps of a **PS–LDPE polymer blend** into regions and estimating how many materials are present.
 
