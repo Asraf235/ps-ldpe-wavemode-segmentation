@@ -37,7 +37,10 @@ the files themselves do not record it, so this is not confirmed.
 | `analysis/segmentation_results/` | result figures and tables: one segmentation figure and class table per scan, `summary.csv`, method-comparison and fibre figures |
 | `agent.md` | instructions for a local-model agent (text model + vision model) that interprets a new scan |
 | `analysis/analyze_scan.py` | the agent's tool: analyses one `.nhf` scan of any size and writes `summary.json` and figures (`python analysis/analyze_scan.py <scan.nhf>`) |
-| `analysis/nhf_reader.py` | reads `.nhf` (HDF5) files with pyfive, needed by `analyze_scan.py` |
+| `analysis/compare_methods.py` | runs all 11 phase and 4 fibre methods on one `.nhf` scan and compares them (see below) |
+| `analysis/methods.py` | the 15 methods, working on any scan size (used by `compare_methods.py`) |
+| `analysis/nhf_reader.py` | reads `.nhf` (HDF5) files with pyfive, needed by the two tools above |
+| `requirements.txt` | Python packages for the tools |
 | `data/README.md` | where to download the raw data |
 
 The notebooks are saved with all their outputs, so they can be read here directly. The supporting code the notebooks import is not part of this repository.
@@ -48,4 +51,23 @@ The raw `.nhf` files are not in the repository (~690 MB each). Download them fro
 [`data/README.md`](data/README.md) lists the files.
 An additional scan (a different polymer material coated on a Si substrate) for testing the agent is on [Dropbox](https://www.dropbox.com/scl/fi/y5rot6dfoxrgd1u2g8p30/2026-12-16_22-55-11_Mode_Probe_Sample.nhf?rlkey=6jsbrgm3lrh591qmmci8d90m4&st=lwdazki1&dl=0).
 
-Python for `analyze_scan.py`: numpy, scipy, scikit-learn, matplotlib, pyfive.
+## Comparing all methods on a new scan
+```
+pip install -r requirements.txt
+python analysis/compare_methods.py data/<scan>.nhf            # forward + backward scan, all methods
+python analysis/compare_methods.py data/<scan>.nhf --no-backward --k 3
+```
+Reads pixel count, samples per curve, tapping frequency and probe settings from the file, so it works on scans other than the
+512 × 512 PS–LDPE ones. The force curves are processed once and cached, then all 15 methods run on them
+(about 25 s for a 256 × 256 scan, about 75 s for 512 × 512 with both scan directions; a repeat run on the same file is faster).
+It prints a table and writes to `agent_runs/<scan>/compare/`:
+* `phase_methods.png` (+ `_backward`): topography and the 11 phase maps, each with its scores;
+* `agreement.png`: how much each pair of methods agrees, and each method's forward/backward agreement;
+* `consensus.png`: majority vote of the two-class methods and where they disagree;
+* `fibre_methods.png`: the 4 fibre maps on the topography;
+* `phase_comparison.csv`, `fibre_comparison.csv`, `summary.json`, `maps_*.npz`.
+
+The main check is **forward vs backward agreement (ARI)**: the backward scan is an independent repeat of the same area, so a real
+segmentation gives nearly the same map (ARI ≥ 0.8). On the PS–LDPE reference scan (95.4 °C, 11:41) the maps agree with the
+notebook's (ARI 0.72–0.95 for the phase methods, Dice 0.79–0.94 for the fibre methods). The fibre methods were tuned on LDPE lamellae
+in 5 µm scans; on other samples treat their maps as candidates.

@@ -1,8 +1,10 @@
-# Only the two analysis notebooks, their results, the agent files and the READMEs are versioned; everything else stays local.
+# Only the two analysis notebooks, their results, the agent and comparison tools, the lamella package and the READMEs are versioned; everything else stays local.
 /*
 !/.gitignore
 !/README.md
 !/agent.md
+!/requirements.txt
+!/wavemode_lamella_package/
 !/data/
 /data/*
 !/data/README.md
@@ -12,5 +14,7 @@
 !/analysis/Segmentation_method_comparison.ipynb
 !/analysis/analyze_scan.py
 !/analysis/nhf_reader.py
+!/analysis/methods.py
+!/analysis/compare_methods.py
 !/analysis/segmentation_results/
 analysis/segmentation_results/**/*.npy

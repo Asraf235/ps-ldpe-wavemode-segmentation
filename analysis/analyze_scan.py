@@ -97,13 +97,18 @@ def baseline_mask(ns, lo, hi):
 
 
 # ------------------------------------------------------------------------------------------------ features
-def features(path, direction="forward", block_rows=16):
+def features(path, direction="forward", block_rows=16, extra=False):
+    """Per-pixel features of one scan direction. extra=True also returns what the other methods in methods.py need:
+    unloading slope / k (slope k-means), release time and suddenness (physical-feature GMM), and the force curves
+    on every 2nd pixel, binned to <= 128 time points (curve PCA)."""
     f, g, seg, free_d, m = read_meta(path)
     s = seg[direction]
     ny, nx, ns = m["ny"], m["nx"], m["samples_per_curve"]
     k, sens = m["spring_constant_N_per_m"], m["deflection_sensitivity_m_per_V"]
     bm = baseline_mask(ns, *m["baseline_window"])
     free = _calibrate(free_d, free_d[:])                       # metres
+    if "volt" in str(_dec(free_d.attrs.get("signal_calibration_unit", ""))).lower():
+        free = free * sens                                     # newer files store the free wave in volts
     free = free - free[bm].mean()
     dz = np.roll(free, -1) - free
     per = max(1, int(round(m["tapping_hz"] * ns / m["resonance_hz"])))     # samples per resonance period
@@ -135,6 +140,11 @@ def features(path, direction="forward", block_rows=16):
 
     out = {n: np.zeros((ny, nx), np.float32) for n in ["F_peak", "F_adh", "t_snap", "k_eff", "E_diss", "ring"]}
     med_curves = []
+    if extra:
+        for name in ["slope_unload", "release_time", "suddenness"]:
+            out[name] = np.zeros((ny, nx), np.float32)
+        tbin = int(np.ceil(ns / 128)); nb = ns // tbin; curves = []
+        isamp = np.arange(ns)
     for r0 in range(0, ny, block_rows):
         r1 = min(ny, r0 + block_rows)
         Fr, F = force(r0, r1)
@@ -154,9 +164,29 @@ def features(path, direction="forward", block_rows=16):
         for name, v in zip(["F_peak", "F_adh", "t_snap", "k_eff", "E_diss", "ring"], vals):
             out[name][r0:r1] = v.reshape(r1 - r0, nx)
         med_curves.append(F[:: max(1, n // 64)])
+        if extra:
+            fmin = F[rows, imin]
+            idx2 = np.clip(imin[:, None] + np.arange(after), 0, ns - 1)
+            back = (np.take_along_axis(F, idx2, 1) > fmin[:, None] / 2) & (np.arange(after)[None] > 0)
+            irel = np.where(back.any(1), imin + back.argmax(1), imin)
+            # unloading slope (slope k-means package): least-squares slope of force against free-wave position between the force peak
+            # and pull-off. The package keeps forces between -0.4 x adhesion and 0.8 x peak, which assumes zero force before contact;
+            # here the same part of the curve is taken as fractions of the peak-to-minimum drop, so a force offset does not empty it.
+            fpk = F[rows, ipk]; span = (fpk - fmin)[:, None]
+            mk = (isamp[None] >= ipk[:, None]) & (isamp[None] < imin[:, None]) & (F < fpk[:, None] - 0.1 * span) & (F > fmin[:, None] + 0.3 * span)
+            nm_ = np.maximum(mk.sum(1), 1)
+            zc = free[None] - ((mk * free[None]).sum(1) / nm_)[:, None]; fc = (F - ((mk * F).sum(1) / nm_)[:, None]) * 1e-9
+            slope = -(mk * zc * fc).sum(1) / np.maximum((mk * zc ** 2).sum(1), 1e-30) / k
+            for name, v in [("slope_unload", np.where(mk.sum(1) >= 3, slope, np.nan)), ("release_time", irel * m["dt_us"]),
+                            ("suddenness", ring / np.maximum(-fmin, 0.5))]:
+                out[name][r0:r1] = v.reshape(r1 - r0, nx)
+            curves.append(F.reshape(r1 - r0, nx, ns)[::2, ::2, :nb * tbin].reshape(-1, nb, tbin).mean(2).astype(np.float32))
     topo = _calibrate(_channel(s, "Topography"), _channel(s, "Topography")[:]).reshape(ny, nx) * 1e9
     out["topo"] = (topo - np.median(topo, 1, keepdims=True)).astype(np.float32)
     out["_curves_sample"] = np.concatenate(med_curves)                  # a subsample of low-passed curves, nN
+    if extra:
+        sl = out["slope_unload"]; out["slope_unload"] = np.where(np.isfinite(sl), sl, np.nanmedian(sl)).astype(np.float32)
+        out["_curves_half"] = np.concatenate(curves)                    # (ceil(ny/2) * ceil(nx/2), <= 128) curves on every 2nd pixel, nN
     out["_meta"] = dict(m, closest_approach_sample=i_close, contact_peak_sample=ipk_med, ringing_filter_samples=per,
                         force_offset_outside_baseline_nN=round(offset_nN, 3))
     return out

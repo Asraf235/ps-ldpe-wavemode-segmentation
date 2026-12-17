@@ -33,6 +33,16 @@ Output folder:
 | `feature_space.png` | all pixels in stiffness–adhesion space, with class medians |
 | `labels_forward.npy` | the phase map (uint8, class 0 = lowest adhesion) |
 
+### `compare_methods` (optional): all 15 methods on the same scan
+```
+python analysis/compare_methods.py <path/to/scan.nhf> [--k K] [--no-backward]
+```
+Use it when the user asks whether the result depends on the method, or when `run_analysis` gives medium/low confidence.
+Read `agent_runs/<file name>/compare/summary.json`: `phase_methods` (per method: classes, area %, `fwd_bwd_ARI`, `ARI_vs_consensus`),
+`consensus`, `most_reproducible`, `fibre_methods` (with notes). Report which methods agree and which are not reproducible;
+a method with `fwd_bwd_ARI` < 0.5 or `ARI_vs_consensus` < 0.5 disagrees with the rest and should be named, not averaged in.
+Figures for the vision model: `phase_methods.png`, `consensus.png`, `fibre_methods.png`.
+
 ### `describe_image`: the vision model
 Send one PNG and one question from section 4. Ask for a **qualitative** description only.
 If the vision model answers with a number, ignore that number.
