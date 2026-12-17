@@ -5,6 +5,9 @@ Segmenting Nanosurf **WaveMode nanomechanical (WM-NMA)** maps of a **PS–LDPE p
 
 **Video:** [the open-model (Ergo) run of the analysis](https://drive.google.com/file/d/1497PdErA01zDesmK02UDhEZVR8AXSN0N/view?usp=drive_link)
 
+**Team CNMS:** Jackson Bentley, Ralph Bulanadi, Asraful Haque, Apoorva Joshi.
+The polymer electrolyte and zwitterion of the additional sample were synthesised by Michelle Lehmann; the film was prepared by Winnie Shi (CNMS, ORNL).
+
 ## Sample: PS–LDPE polymer blend
 A blend of two immiscible polymers, so it phase-separates into domains of one polymer inside a matrix of the other.
 
