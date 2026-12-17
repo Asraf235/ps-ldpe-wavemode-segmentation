@@ -21,6 +21,6 @@ Files used in the analysis (Nanosurf WaveMode NMA, PS–LDPE blend, 512 × 512 p
 The code reads only files whose name contains `PS-LDPE`, so other scans in this folder are ignored.
 
 ## Additional scan
-`2026-12-16_22-55-11_Mode_Probe_Sample.nhf` ([Dropbox](https://www.dropbox.com/scl/fi/y5rot6dfoxrgd1u2g8p30/2026-12-16_22-55-11_Mode_Probe_Sample.nhf?rlkey=6jsbrgm3lrh591qmmci8d90m4&st=lwdazki1&dl=0)), a further WaveMode scan for testing the analysis on new data.
+`2026-12-16_22-55-11_Mode_Probe_Sample.nhf` ([Dropbox](https://www.dropbox.com/scl/fi/y5rot6dfoxrgd1u2g8p30/2026-12-16_22-55-11_Mode_Probe_Sample.nhf?rlkey=6jsbrgm3lrh591qmmci8d90m4&st=lwdazki1&dl=0)), a further WaveMode scan of a different polymer material coated on a silicon (Si) substrate, for testing the analysis on new data.
 It is not used in the notebooks (its name does not contain `PS-LDPE`); analyse it with
 `python analysis/analyze_scan.py data/2026-12-16_22-55-11_Mode_Probe_Sample.nhf` (see `agent.md`).
