@@ -46,5 +46,6 @@ The notebooks are saved with all their outputs, so they can be read here directl
 The raw `.nhf` files are not in the repository (~690 MB each). Download them from the challenge dataset
 ([Google Drive](https://drive.google.com/drive/folders/1unetbnQ4xjkuG20zNpOVhn8xD7q-akBs?usp=drive_link));
 [`data/README.md`](data/README.md) lists the files.
+An additional scan for testing the agent is on [Dropbox](https://www.dropbox.com/scl/fi/y5rot6dfoxrgd1u2g8p30/2026-12-16_22-55-11_Mode_Probe_Sample.nhf?rlkey=6jsbrgm3lrh591qmmci8d90m4&st=lwdazki1&dl=0).
 
 Python for `analyze_scan.py`: numpy, scipy, scikit-learn, matplotlib, pyfive.
