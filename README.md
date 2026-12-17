@@ -3,6 +3,8 @@
 Segmenting Nanosurf **WaveMode nanomechanical (WM-NMA)** maps of a **PS–LDPE polymer blend** into regions and estimating how many materials are present.
 7 scans (512 × 512 px, one 612-sample force curve per pixel; 20 µm and 5 µm; file names labelled 95.4–106 °C), forward and backward.
 
+**Video:** [the open-model (Ergo) run of the analysis](https://drive.google.com/file/d/1497PdErA01zDesmK02UDhEZVR8AXSN0N/view?usp=drive_link)
+
 ## Sample: PS–LDPE polymer blend
 A blend of two immiscible polymers, so it phase-separates into domains of one polymer inside a matrix of the other.
 
