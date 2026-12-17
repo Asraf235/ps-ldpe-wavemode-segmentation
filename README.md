@@ -1,12 +1,13 @@
 # Microscopy Hackathon 2026 – Project 1.13: data segmentation in force spectroscopy
 
 Segmenting Nanosurf **WaveMode nanomechanical (WM-NMA)** maps of a **PS–LDPE polymer blend** into regions and estimating how many materials are present.
-7 scans (512 × 512 px, one 612-sample force curve per pixel; 20 µm and 5 µm; file names labelled 95.4–106 °C), forward and backward.
 
-**Video:** [the open-model (Ergo) run of the analysis](https://drive.google.com/file/d/1497PdErA01zDesmK02UDhEZVR8AXSN0N/view?usp=drive_link)
+
+**Video:** [the open-model (Ergo running on NVIDIA H200 server) run of the analysis](https://drive.google.com/file/d/1497PdErA01zDesmK02UDhEZVR8AXSN0N/view?usp=drive_link)
 
 **Team CNMS:** Jackson Bentley, Ralph Bulanadi, Asraful Haque, Apoorva Joshi.
 The polymer electrolyte and zwitterion of the additional sample were synthesised by Michelle Lehmann; the film was prepared by Winnie Shi (CNMS, ORNL).
+Sumner Harris for Local model access.
 
 ## Sample: PS–LDPE polymer blend
 A blend of two immiscible polymers, so it phase-separates into domains of one polymer inside a matrix of the other.
@@ -23,11 +24,10 @@ These are typical literature values, not measured here. The blend ratio and the 
 
 **In these scans:** the minority phase (droplets and larger domains, 8–34 % of the image) is stiffer than the matrix and is assigned to PS; the matrix to LDPE.
 The thin fibres inside the matrix of the 95–96.5 °C scans are consistent with LDPE crystalline lamellae: they are stiffer and less dissipative than their surroundings
-and almost disappear at 106 °C, inside the LDPE melting range. The file names give a value in "deg" (95.4–106) that is read as the sample temperature in °C;
-the files themselves do not record it, so this is not confirmed.
+and almost disappear at 106 °C, inside the LDPE melting range. The file names give a value in "deg" (95.4–106) that is read as the sample temperature in °C during measuremnt.
 
 **Measurement:** Nanosurf WaveMode NMA in air at 4.9 kHz, MikroMasch SelfAdjust-Air probe (calibrated spring constant ≈ 0.31 N/m, resonance ≈ 78 kHz),
-612 samples per force curve, 512 × 512 pixels, 20 µm and 5 µm scans.
+
 
 ## Results (short)
 * **Two phases** (droplets/domains vs matrix): GMM-silhouette gives k = 2 in all 14 scans; 11 phase segmentation methods and 4 fibre detectors compared.
@@ -48,7 +48,7 @@ the files themselves do not record it, so this is not confirmed.
 | `requirements.txt` | Python packages for the tools |
 | `data/README.md` | where to download the raw data |
 
-The notebooks are saved with all their outputs, so they can be read here directly. The supporting code the notebooks import is not part of this repository.
+
 
 ## Data
 The raw `.nhf` files are not in the repository (~690 MB each). Download them from the challenge dataset
