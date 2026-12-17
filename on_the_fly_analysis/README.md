@@ -89,7 +89,7 @@ The next best method had a lowest agreement of 0.60. `use=live.ALL` runs all 17 
 
 ## Units: read this before using other tools on new files
 
-Studio 18 stores the free wave in **volts**. Studio 16 stored it in **metres**. Code that assumes metres gives forces around 10⁸ nN and a meaningless segmentation on the new file. `wavemode.py` reads the unit from the file and converts it. `analysis/analyze_scan.py` handles both units too. `wavemode_lamella_package` still assumes metres, so use it only on the older files.
+Studio 18 stores the free wave in **volts**. Studio 16 stored it in **metres**. Code that assumes metres gives forces around 10⁸ nN and a meaningless segmentation on the new file. `wavemode.py` reads the unit from the file and converts it. `analysis/analyze_scan.py` handles both units too. `wavemode_lamella_package` does too since 17 December 2026, but it only accepts scans of 512 × 512 pixels with 612 samples per curve.
 
 ## Limits
 
