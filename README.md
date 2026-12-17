@@ -2,12 +2,11 @@
 
 Segmenting Nanosurf **WaveMode nanomechanical (WM-NMA)** maps of a **PS–LDPE polymer blend** into regions and estimating how many materials are present.
 
-
 **Video:** [the open-model (Ergo running on NVIDIA H200 server) run of the analysis](https://drive.google.com/file/d/1497PdErA01zDesmK02UDhEZVR8AXSN0N/view?usp=drive_link)
 
 **Team CNMS:** Jackson Bentley, Ralph Bulanadi, Asraful Haque, Apoorva Joshi.
 The polymer electrolyte and zwitterion of the additional sample were synthesised by Michelle Lehmann; the film was prepared by Winnie Shi (CNMS, ORNL).
-Sumner Harris for Local model access.
+We thank Sumner Harris for access to the local model.
 
 ## Sample: PS–LDPE polymer blend
 A blend of two immiscible polymers, so it phase-separates into domains of one polymer inside a matrix of the other.
@@ -24,15 +23,16 @@ These are typical literature values, not measured here. The blend ratio and the 
 
 **In these scans:** the minority phase (droplets and larger domains, 8–34 % of the image) is stiffer than the matrix and is assigned to PS; the matrix to LDPE.
 The thin fibres inside the matrix of the 95–96.5 °C scans are consistent with LDPE crystalline lamellae: they are stiffer and less dissipative than their surroundings
-and almost disappear at 106 °C, inside the LDPE melting range. The file names give a value in "deg" (95.4–106) that is read as the sample temperature in °C during measuremnt.
+and almost disappear at 106 °C, inside the LDPE melting range. The file names give a value in "deg" (95.4–106) that is read as the sample temperature in °C during the measurement.
 
-**Measurement:** Nanosurf WaveMode NMA in air at 4.9 kHz, MikroMasch SelfAdjust-Air probe (calibrated spring constant ≈ 0.31 N/m, resonance ≈ 78 kHz),
-
+**Measurement:** Nanosurf WaveMode NMA in air at 4.9 kHz, MikroMasch SelfAdjust-Air probe (calibrated spring constant ≈ 0.31 N/m, resonance ≈ 78 kHz).
+7 scans (three of 20 µm, four of 5 µm), each 512 × 512 pixels with one 612-sample force curve per pixel, each scanned forward and backward.
 
 ## Results (short)
-* **Two phases** (droplets/domains vs matrix): GMM-silhouette gives k = 2 in all 14 scans; 11 phase segmentation methods and 4 fibre detectors compared.
-* **Fibre network** inside the matrix of the 5 µm, 95–96.5 °C scans (~24–25 % of the matrix), essentially absent at 106 °C (≤ 2.4 %).
-  Found with a label-free segment-level GMM on Hessian ridge segments; reproducible between scan directions.
+* **Two phases** (droplets/domains vs matrix): GMM-silhouette gives k = 2 in all 14 maps (7 scans, forward and backward); 11 phase segmentation methods and 4 fibre detectors compared.
+* **Needle network** (called fibres in the code) inside the matrix of the 5 µm, 95–96.5 °C scans: about 24–26 % of the matrix,
+  almost absent at 106 °C (≤ 2 %). Chosen detector: threshold ridge on the topography; the label-free segment-level GMM finds the same
+  24–25 %. Both are reproducible between scan directions.
 
 ## Contents
 | path | content |
@@ -44,11 +44,15 @@ and almost disappear at 106 °C, inside the LDPE melting range. The file names g
 | `analysis/analyze_scan.py` | the agent's tool: analyses one `.nhf` scan of any size and writes `summary.json` and figures (`python analysis/analyze_scan.py <scan.nhf>`) |
 | `analysis/compare_methods.py` | runs all 11 phase and 4 fibre methods on one `.nhf` scan and compares them (see below) |
 | `analysis/methods.py` | the 15 methods, working on any scan size (used by `compare_methods.py`) |
+| `analysis/pipeline.py` | force curves and per-pixel features shared by the comparison notebook |
+| `analysis/external_methods.py` | the two complete pipelines in the comparison (slope k-means with lamella confidence, physical-feature GMM + MRF) |
 | `analysis/nhf_reader.py` | reads `.nhf` (HDF5) files with pyfive, needed by the two tools above |
-| `requirements.txt` | Python packages for the tools |
+| `requirements.txt` | Python packages for the notebooks and tools |
 | `data/README.md` | where to download the raw data |
+| `wavemode_lamella_package/` | slope k-means phases and lamella detection calibrated on hand labels; used by the comparison notebook |
+| `on_the_fly_analysis/` | analyses a scan while it is being measured: number of materials, fibre network, when the answer has settled (see its README) |
 
-
+To rerun the notebooks, download the data (below) into `data/` and install `requirements.txt`; the notebooks are saved with all outputs, so they can also be read here directly.
 
 ## Data
 The raw `.nhf` files are not in the repository (~690 MB each). Download them from the challenge dataset
