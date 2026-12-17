@@ -108,7 +108,8 @@ The trained models were no better, so they are optional (`optional/train_lamella
 - **Lamella area is not crystallinity.** The drawn width depends on the tip and the filters.
 - **Slope is uncalibrated.** Values above 1 on PS show that. A curve on a hard reference such as sapphire is needed for real stiffness or modulus.
 - **Scan 1, near (17, 8) µm:** a patch mapped as stiff is probably unmelted LDPE.
-- **Made for 512 × 512 pixels** and 612 samples per cycle. Change `N` and `M` in `nhf_to_images.py` for other settings.
+- **Made for 512 × 512 pixels** and 612 samples per cycle. Other scans stop with an error. Changing `N` and `M` alone is not enough, because other sample positions in the code are fixed for 612 samples too. Use [`on_the_fly_analysis`](../on_the_fly_analysis) for them: it reads all sizes from the file.
+- **Units.** Studio 16 files store the free wave in metres, Studio 18 files in volts. Both are converted correctly since 17 December 2026; earlier versions of this code read volts as metres.
 
 ## Add more labels
 

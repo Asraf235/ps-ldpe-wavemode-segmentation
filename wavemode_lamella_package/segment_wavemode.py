@@ -56,7 +56,7 @@ def load_maps(path, direction="Forward", cache=None):
         seg = next(s for s in g.values() if isinstance(s, h5py.Group) and s.attrs.get("segment_name") == direction)
         waves = channel(seg, "Fast In Deflection (16bit)")
         if waves.size != N * N * M:
-            raise ValueError(f"{Path(path).name}: expected {N}x{N} pixels with {M} samples each. Change N and M in nhf_to_images.py.")
+            raise ValueError(f"{Path(path).name}: expected {N}x{N} pixels with {M} samples each. For other sizes use on_the_fly_analysis.")
         sens, k = a["spm_probe_calibration_deflection_sensitivity"], a["spm_probe_calibration_spring_constant"]
         window = np.r_[int(a["wavemode_baseline_window_begin"] * M) + 1:M, 0:int(a["wavemode_baseline_window_end"] * M)]
         z_free = load_free_wave(g, window)

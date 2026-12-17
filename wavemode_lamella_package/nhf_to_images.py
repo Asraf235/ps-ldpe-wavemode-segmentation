@@ -57,8 +57,10 @@ def level(z):
 
 # ---------- Step 5: waveform (volts) -> tip-sample force (newtons) ----------
 def load_free_wave(group, window):
-    d = group["dataset_0000"]                  # "WaveMode Free Wave": tip not touching, in metres
+    d = group["dataset_0000"]                  # "WaveMode Free Wave": tip not touching
     z_free = calibrate(d, d[:])
+    if "volt" in str(d.attrs.get("signal_calibration_unit", "")).lower():         # Studio 18 stores volts, Studio 16 metres
+        z_free = z_free * group.attrs["spm_probe_calibration_deflection_sensitivity"]
     return z_free - z_free[window].mean()
 
 
